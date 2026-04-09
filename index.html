@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex</title>
+
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="type-colors.css">
+
+  <script src="template.js"></script>
+  <script src="script.js"></script>
+</head>
+<body onload="init()">
+  <header class="main-header">
+    <div class="content-limit header-content">
+      <div class="brand-box">
+        <img class="brand-logo" src="./img/favicon.svg" alt="">
+        <div>
+          <p class="brand-overline">Developer Akademie</p>
+          <h1>Pokédex</h1>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search Pokémon"
+          aria-label="Search Pokémon"
+          maxlength="20"
+        >
+        <button id="searchButton" type="button" disabled>Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-limit main-content">
+    <section class="card-section">
+      <div id="cardContainer" class="card-container"></div>
+    </section>
+
+    <div id="emptyState" class="empty-state d-none">
+      <h2>No Pokémon found</h2>
+      <p>Try a different search term.</p>
+    </div>
+
+    <div class="button-row">
+      <button id="loadMoreButton" class="load-more-button" type="button">
+        <span id="loadMoreButtonText">Load More</span>
+        <span id="loadMoreSpinner" class="button-spinner d-none" aria-hidden="true"></span>
+      </button>
+    </div>
+  </main>
+
+  <div id="overlay" class="overlay d-none">
+    <div class="overlay-backdrop"></div>
+
+    <div class="overlay-card">
+      <button
+        id="closeOverlayButton"
+        class="close-button"
+        type="button"
+        aria-label="Close overlay"
+      >
+        ✕
+      </button>
+
+      <div id="overlayContent"></div>
+
+      <div class="overlay-actions">
+        <button id="prevButton" class="overlay-action-button" type="button">
+          ❮ Previous
+        </button>
+        <button id="nextButton" class="overlay-action-button" type="button">
+          Next ❯
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
